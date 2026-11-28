@@ -1,10 +1,11 @@
 # Kisan Suraksha AI (ਕਿਸਾਨ ਸੁਰੱਖਿਆ AI)
 
-Punjabi-first, mobile-friendly web app for farmers: voice-guided spray entry, pesticide verification against a structured dataset, spray diary, harvest safety alerts and a dashboard. Punjabi and English.
+Punjabi-first, mobile-friendly web app for farmers: voice-guided spray entry, pesticide verification against a structured dataset, spray diary, harvest safety alerts and a dashboard. Punjabi, Hindi and English.
 
 > **DEMO DATA ONLY.** `data/pesticides.demo.json` holds placeholder products ("Demo Pesticide A/B/C") and made-up waiting days. They are **not** real labels or approvals. Do not use this app for real harvest decisions until the dataset is replaced with entries verified against official registered labels.
 
 ## Safety rules built into the app
+- Pesticide identity is matched on the exact full product name only (never guessed). Safety info appears only after the farmer confirms the product name, active ingredient and formulation match the pack.
 - No pesticide approvals, dosage or waiting periods are invented. Dosage is never shown ("read the label").
 - A harvest alert is calculated only when an entry has `"verified": true` and an integer `waiting_days` for that pesticide and crop.
 - Anything else (unknown pesticide, no data for the crop, unverified entry) shows an explicit "verified information not available" warning.
@@ -26,7 +27,7 @@ When you edit the dataset, update the embedded copy in `index.html` (`<script id
 
 ## Dataset format
 ```json
-{ "id": "...", "name_en": "...", "name_pa": "...", "aliases": [],
+{ "id": "...", "name_en": "...", "phon_pa": "...", "phon_hi": "...", "active_ingredient": "...", "formulation": "...", "identity_verified": true,
   "crops": { "wheat": { "waiting_days": 7, "verified": true } },
   "source": "official label reference" }
 ```
