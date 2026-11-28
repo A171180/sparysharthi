@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ਕਿਸਾਨ ਸੁਰੱਖਿਆ AI · Kisan Suraksha AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f6ef;--card:#fff;--ink:#1b261a;--mut:#56664f;--pri:#2e7d32;--on:#fff;--line:#d6e0cf;--wb:#fff3d6;--wi:#7a4a00;--bb:#fde8e6;--bi:#9c1c14;--ob:#e3f3e5;--oi:#17601f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a11;--card:#1b261a;--ink:#e9f1e6;--mut:#a3b39d;--pri:#66bb6a;--on:#0f1a0e;--line:#2c3b29;--wb:#3a2e0c;--wi:#ffd98a;--bb:#3d1a18;--bi:#ffb4ab;--ob:#16331a;--oi:#9be3a2}}
+:root[data-theme="dark"]{--bg:#121a11;--card:#1b261a;--ink:#e9f1e6;--mut:#a3b39d;--pri:#66bb6a;--on:#0f1a0e;--line:#2c3b29;--wb:#3a2e0c;--wi:#ffd98a;--bb:#3d1a18;--bi:#ffb4ab;--ob:#16331a;--oi:#9be3a2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'Noto Sans Gurmukhi',system-ui,-apple-system,'Segoe UI',sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--pri);color:var(--on)}
+header h1{font-size:20px;margin:0;line-height:1.2}header small{display:block;opacity:.9;font-size:13px}
+#lg{margin-left:auto;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--on);background:transparent;color:var(--on);font:inherit;font-weight:700}
+#demo{margin:10px 12px 0;padding:8px 12px;border-radius:10px;background:var(--wb);color:var(--wi);font-size:14px}
+main{max-width:640px;margin:0 auto;padding:12px 12px 100px}
+h2{font-size:20px;margin:6px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card p{margin:4px 0}
+.btn{display:block;width:100%;min-height:56px;margin:8px 0;border:0;border-radius:14px;background:var(--pri);color:var(--on);font:inherit;font-weight:700}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+input,select{width:100%;min-height:52px;margin:4px 0 10px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+label{font-weight:600;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:48px;padding:0 16px;border-radius:24px;border:2px solid var(--pri);background:transparent;color:var(--pri);font:inherit;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{padding:10px 6px;border-radius:14px;text-align:center;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.tile b{display:block;font-size:28px}
+.tile.bad{background:var(--bb);color:var(--bi)}.tile.unk{background:var(--wb);color:var(--wi)}
+.al{border-radius:12px;padding:10px 12px;margin:8px 0}.al p{margin:2px 0}.al small{opacity:.85}
+.al.bad{background:var(--bb);color:var(--bi)}.al.unk{background:var(--wb);color:var(--wi)}.al.ok{background:var(--ob);color:var(--oi)}
+.top{display:flex;justify-content:space-between;gap:8px}.top span{color:var(--mut);font-size:15px}
+.del{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--bi);background:transparent;color:var(--bi);font:inherit}
+.q{font-size:22px;font-weight:700}
+.mic{display:block;margin:14px auto 4px;width:104px;height:104px;border-radius:50%;border:0;background:var(--pri);color:var(--on);font-size:44px}
+.mic.on{animation:p 1s infinite}@keyframes p{50%{transform:scale(1.12)}}
+.hint{text-align:center;color:var(--mut);margin:0 0 12px}
+.log{font-size:16px;color:var(--mut);border-top:1px dashed var(--line);padding:6px 0}
+.log b{color:var(--ink)}
+.spk{border:0;background:transparent;font-size:26px;min-height:44px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-height:64px;border:0;background:transparent;color:var(--mut);font:inherit;font-size:14px;font-weight:600}
+nav button i{display:block;font-style:normal;font-size:24px}nav button.on{color:var(--pri)}
+</style>
+</head>
+<body>
+<header><div><h1 id="ttl"></h1><small id="sub"></small></div><button id="lg" onclick="toggleLang()"></button></header>
+<div id="demo"></div>
+<main id="main"></main>
+<nav>
+<button data-t="home" onclick="go('home')"><i>🏠</i><span></span></button>
+<button data-t="voice" onclick="go('voice')"><i>🎤</i><span></span></button>
+<button data-t="check" onclick="go('check')"><i>🔍</i><span></span></button>
+<button data-t="diary" onclick="go('diary')"><i>📒</i><span></span></button>
+</nav>
+<script id="dataset" type="application/json">{
+  "meta": {
+    "demo": true,
+    "note": "DEMO DATA ONLY. Product names and waiting periods are placeholders, not real labels or approvals. Replace with entries verified against official registered labels (CIB&RC) before real use."
+  },
+  "pesticides": [
+    {
+      "id": "demo-a",
+      "name_en": "Demo Pesticide A",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਏ",
+      "aliases": ["demo a", "ਡੈਮੋ ਏ"],
+      "crops": {
+        "wheat": { "waiting_days": 7, "verified": true },
+        "rice": { "waiting_days": 10, "verified": true }
+      },
+      "source": "DEMO placeholder, not a real label"
+    },
+    {
+      "id": "demo-b",
+      "name_en": "Demo Pesticide B",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਬੀ",
+      "aliases": ["demo b", "ਡੈਮੋ ਬੀ"],
+      "crops": {
+        "cotton": { "waiting_days": 14, "verified": true }
+      },
+      "source": "DEMO placeholder, not a real label"
+    },
+    {
+      "id": "demo-c",
+      "name_en": "Demo Pesticide C",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਸੀ",
+      "aliases": ["demo c", "ਡੈਮੋ ਸੀ"],
+      "crops": {
+        "wheat": { "waiting_days": null, "verified": false }
+      },
+      "source": "DEMO: example of an entry with no verified waiting period"
+    }
+  ]
+}
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let DATA=JSON.parse($('#dataset').textContent);
+let lang=ls.get('ksai.lang')||'pa',tab='home',diary=[],armed=null,checkRes='',dErr='',dOk='';
+try{diary=JSON.parse(ls.get('ksai.diary')||'[]')}catch(e){diary=[]}
+const T={pa:{
+app:'ਕਿਸਾਨ ਸੁਰੱਖਿਆ AI',sub:'ਸਪਰੇਅ ਡਾਇਰੀ ਅਤੇ ਕਟਾਈ ਸੁਰੱਖਿਆ',
+demo:'ਡੈਮੋ ਡਾਟਾ: ਦਵਾਈਆਂ ਦੇ ਨਾਂ ਅਤੇ ਉਡੀਕ ਦਿਨ ਸਿਰਫ਼ ਨਮੂਨੇ ਹਨ, ਅਸਲੀ ਲੇਬਲ ਨਹੀਂ। ਇਨ੍ਹਾਂ ਉੱਤੇ ਭਰੋਸਾ ਨਾ ਕਰੋ।',
+n_home:'ਘਰ',n_voice:'ਬੋਲੋ',n_check:'ਦਵਾਈ ਜਾਂਚ',n_diary:'ਡਾਇਰੀ',
+q_crop:'ਤੁਸੀਂ ਕਿਹੜੀ ਫ਼ਸਲ ਉੱਤੇ ਸਪਰੇਅ ਕੀਤੀ?',q_symptoms:'ਫ਼ਸਲ ਵਿੱਚ ਕੀ ਸਮੱਸਿਆ ਜਾਂ ਲੱਛਣ ਹਨ?',q_pest:'ਕਿਹੜੀ ਦਵਾਈ ਵਰਤੀ? ਡੱਬੇ ਉੱਤੇ ਲਿਖਿਆ ਨਾਂ ਦੱਸੋ।',q_area:'ਖੇਤ ਦਾ ਰਕਬਾ ਕਿੰਨਾ ਹੈ? (ਜਿਵੇਂ 2 ਏਕੜ)',q_date:'ਸਪਰੇਅ ਕਦੋਂ ਕੀਤੀ? ਤਾਰੀਖ਼ ਚੁਣੋ।',
+step:'ਸਵਾਲ',today:'ਅੱਜ',yest:'ਬੀਤਿਆ ਦਿਨ',send:'ਭੇਜੋ',type:'ਇੱਥੇ ਲਿਖੋ…',tapMic:'ਬੋਲਣ ਲਈ ਮਾਈਕ ਦਬਾਓ',listening:'ਸੁਣ ਰਿਹਾ ਹਾਂ…',
+nosr:'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਪਛਾਣ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਲਿਖੋ।',badDate:'ਤਾਰੀਖ਼ ਸਮਝ ਨਹੀਂ ਆਈ। ਹੇਠਾਂ ਬਟਨ ਜਾਂ ਕੈਲੰਡਰ ਵਰਤੋ।',
+found:'ਡੈਮੋ ਡਾਟੇ ਵਿੱਚ ਮਿਲੀ',notfound:'ਇਹ ਨਾਂ ਸਾਡੇ ਪੁਸ਼ਟੀ ਕੀਤੇ ਡਾਟੇ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ।',
+saved:'ਡਾਇਰੀ ਵਿੱਚ ਸੰਭਾਲ ਲਿਆ ✔',newChat:'ਨਵੀਂ ਸਪਰੇਅ ਦਰਜ ਕਰੋ',
+unkT:'ਪੁਸ਼ਟੀ ਕੀਤੀ ਜਾਣਕਾਰੀ ਉਪਲਬਧ ਨਹੀਂ',unkM:'ਇਸ ਦਵਾਈ ਅਤੇ ਫ਼ਸਲ ਲਈ ਪੁਸ਼ਟੀ ਕੀਤਾ ਉਡੀਕ ਸਮਾਂ ਸਾਡੇ ਕੋਲ ਨਹੀਂ। ਕਟਾਈ ਤੋਂ ਪਹਿਲਾਂ ਡੱਬੇ ਦਾ ਲੇਬਲ ਪੜ੍ਹੋ ਜਾਂ ਖੇਤੀਬਾੜੀ ਦਫ਼ਤਰ / KVK ਨਾਲ ਗੱਲ ਕਰੋ।',
+waitT:'ਹਾਲੇ ਕਟਾਈ ਨਾ ਕਰੋ',waitM:(d,n)=>`${d} ਤੋਂ ਬਾਅਦ ਹੀ ਕਟਾਈ ਕਰੋ (${n} ਦਿਨ ਬਾਕੀ)।`,
+safeT:'ਉਡੀਕ ਸਮਾਂ ਪੂਰਾ',safeM:'ਲੇਬਲ ਅਨੁਸਾਰ ਉਡੀਕ ਸਮਾਂ ਲੰਘ ਚੁੱਕਾ ਹੈ। ਫਿਰ ਵੀ ਡੱਬੇ ਦਾ ਲੇਬਲ ਜ਼ਰੂਰ ਵੇਖੋ।',
+basis:n=>`ਆਧਾਰ: ਡੈਮੋ ਡਾਟੇ ਵਿੱਚ ${n} ਦਿਨ (ਅਸਲੀ ਨਹੀਂ)`,
+sprays:'ਸਪਰੇਅ',active:'ਕਟਾਈ ਰੋਕੋ',unver:'ਪੁਸ਼ਟੀ ਨਹੀਂ',history:'ਸਪਰੇਅ ਇਤਿਹਾਸ',empty:'ਹਾਲੇ ਕੋਈ ਸਪਰੇਅ ਦਰਜ ਨਹੀਂ।',first:'ਪਹਿਲੀ ਸਪਰੇਅ ਦਰਜ ਕਰੋ',
+chkT:'ਦਵਾਈ ਦੀ ਜਾਂਚ',pestName:'ਦਵਾਈ ਦਾ ਨਾਂ',crop:'ਫ਼ਸਲ',check:'ਜਾਂਚ ਕਰੋ',demoList:'ਡੈਮੋ ਦਵਾਈਆਂ (ਦਬਾਓ):',
+dose:'ਮਾਤਰਾ (ਡੋਜ਼): ਇਹ ਐਪ ਨਹੀਂ ਦੱਸਦੀ। ਡੱਬੇ ਦਾ ਲੇਬਲ ਵੇਖੋ।',wd:n=>`ਲੇਬਲ ਅਨੁਸਾਰ ਉਡੀਕ ਸਮਾਂ: ${n} ਦਿਨ (ਡੈਮੋ ਡਾਟਾ)`,
+dTitle:'ਨਵੀਂ ਸਪਰੇਅ ਦਰਜ ਕਰੋ',field:'ਖੇਤ ਦਾ ਨਾਂ / ਥਾਂ',area:'ਰਕਬਾ',unit:'ਇਕਾਈ',u_acre:'ਏਕੜ',u_kanal:'ਕਨਾਲ',date:'ਸਪਰੇਅ ਦੀ ਤਾਰੀਖ਼',save:'ਸੰਭਾਲੋ',fill:'ਦਵਾਈ, ਰਕਬਾ ਅਤੇ ਤਾਰੀਖ਼ ਭਰੋ।',all:'ਸਾਰੀਆਂ ਸਪਰੇਅ',
+del:'ਮਿਟਾਓ',sure:'ਪੱਕਾ ਮਿਟਾਓ?',other:'ਹੋਰ',unlisted:'ਪੁਸ਼ਟੀ ਕੀਤੇ ਡਾਟੇ ਵਿੱਚ ਨਹੀਂ',
+foot:'ਇਹ ਐਪ ਸਿਰਫ਼ ਸਹਾਇਕ ਹੈ। ਅੰਤਿਮ ਫ਼ੈਸਲਾ ਹਮੇਸ਼ਾ ਦਵਾਈ ਦੇ ਲੇਬਲ ਅਤੇ ਖੇਤੀਬਾੜੀ ਮਾਹਿਰ ਅਨੁਸਾਰ ਕਰੋ।'},
+en:{
+app:'Kisan Suraksha AI',sub:'Spray diary and harvest safety',
+demo:'DEMO DATA: pesticide names and waiting days are samples, not real labels. Do not rely on them.',
+n_home:'Home',n_voice:'Speak',n_check:'Check',n_diary:'Diary',
+q_crop:'Which crop did you spray?',q_symptoms:'What problem or symptoms do you see in the crop?',q_pest:'Which pesticide did you use? Say the name written on the pack.',q_area:'How big is the field? (for example 2 acre)',q_date:'When did you spray? Pick the date.',
+step:'Question',today:'Today',yest:'Yesterday',send:'Send',type:'Type here…',tapMic:'Tap the mic and speak',listening:'Listening…',
+nosr:'Voice recognition is not available in this browser. Please type.',badDate:'Could not understand the date. Use the buttons or calendar below.',
+found:'Found in demo data',notfound:'This name was not found in our verified dataset.',
+saved:'Saved to diary ✔',newChat:'Record a new spray',
+unkT:'Verified information not available',unkM:'We have no verified waiting period for this pesticide and crop. Read the label on the pack or ask the agriculture office / KVK before harvesting.',
+waitT:'Do not harvest yet',waitM:(d,n)=>`Harvest only on or after ${d} (${n} days left).`,
+safeT:'Waiting period over',safeM:'The label waiting period has passed. Still read the pack label before harvest.',
+basis:n=>`Basis: ${n} days in demo data (not real)`,
+sprays:'Sprays',active:'Hold harvest',unver:'Unverified',history:'Spray history',empty:'No sprays recorded yet.',first:'Record your first spray',
+chkT:'Pesticide check',pestName:'Pesticide name',crop:'Crop',check:'Check',demoList:'Demo pesticides (tap):',
+dose:'Dosage: this app does not give it. Read the pack label.',wd:n=>`Label waiting period: ${n} days (demo data)`,
+dTitle:'Record a new spray',field:'Field name / place',area:'Area',unit:'Unit',u_acre:'acre',u_kanal:'kanal',date:'Spray date',save:'Save',fill:'Fill in pesticide, area and date.',all:'All sprays',
+del:'Delete',sure:'Tap again to delete',other:'Other',unlisted:'not in verified dataset',
+foot:'This app is only a helper. Always follow the pack label and agriculture experts for the final decision.'}};
+const t=k=>T[lang][k];
+const CROPS=[{id:'wheat',pa:'ਕਣਕ',en:'Wheat',k:['wheat','kanak','ਕਣਕ']},{id:'rice',pa:'ਝੋਨਾ',en:'Rice (paddy)',k:['rice','paddy','jhona','ਝੋਨਾ','ਧਾਨ','ਚੌਲ']},{id:'cotton',pa:'ਨਰਮਾ / ਕਪਾਹ',en:'Cotton',k:['cotton','narma','ਨਰਮਾ','ਕਪਾਹ']},{id:'maize',pa:'ਮੱਕੀ',en:'Maize',k:['maize','corn','makki','ਮੱਕੀ']},{id:'mustard',pa:'ਸਰ੍ਹੋਂ',en:'Mustard',k:['mustard','sarson','ਸਰ੍ਹੋਂ','ਸਰੋਂ']}];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const diffDays=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const fmt=s=>new Date(s+'T00:00:00').toLocaleDateString(lang==='pa'?'pa-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});
+const pn=p=>lang==='pa'?p.name_pa:p.name_en;
+const cn=e=>{const c=CROPS.find(x=>x.id===e.crop);return c?c[lang]:(e.cropLabel||t('other'))};
+const matchCrop=s=>CROPS.find(c=>c.k.some(k=>s.toLowerCase().includes(k.toLowerCase())));
+function findPest(q){q=(q||'').trim().toLowerCase();if(!q)return null;return DATA.pesticides.find(p=>[p.name_en,p.name_pa].concat(p.aliases||[]).some(n=>{n=n.toLowerCase();return n===q||q.includes(n)||(q.length>2&&n.includes(q))}))||null}
+function verify(p,crop){if(!p)return{s:'nopest'};const c=p.crops&&p.crops[crop];if(!c)return{s:'nocrop',p};if(c.verified!==true||!Number.isInteger(c.waiting_days))return{s:'unverified',p};return{s:'ok',p,days:c.waiting_days}}
+function alertOf(e){const p=DATA.pesticides.find(x=>x.id===e.pestId);const v=verify(p,e.crop);if(v.s!=='ok')return{lv:'unk',v};const safe=addDays(e.date,v.days),left=diffDays(today(),safe);return{lv:left>0?'wait':'safe',v,safe,left}}
+function alertHTML(a){if(a.lv==='unk')return `<div class="al unk"><b>⚠ ${t('unkT')}</b><p>${t('unkM')}</p></div>`;
+if(a.lv==='wait')return `<div class="al bad"><b>⛔ ${t('waitT')}</b><p>${t('waitM')(fmt(a.safe),a.left)}</p><small>${t('basis')(a.v.days)}</small></div>`;
+return `<div class="al ok"><b>✔ ${t('safeT')}</b><p>${t('safeM')}</p><small>${t('basis')(a.v.days)}</small></div>`}
+function entryCard(e,del){const p=DATA.pesticides.find(x=>x.id===e.pestId);
+return `<div class="card"><div class="top"><b>🌾 ${esc(cn(e))}</b><span>${fmt(e.date)}</span></div><p>💊 ${esc(p?pn(p):e.pestText)} ${p?'':'<em>('+t('unlisted')+')</em>'}</p><p>📍 ${esc([e.field,e.area].filter(Boolean).join(' · '))}</p>${e.symptoms?`<p>🌿 ${esc(e.symptoms)}</p>`:''}${alertHTML(alertOf(e))}${del?`<button class="del" onclick="del(${e.id})">${armed===e.id?t('sure'):t('del')}</button>`:''}</div>`}
+const saveD=()=>ls.set('ksai.diary',JSON.stringify(diary));
+/* ---- screens ---- */
+function home(){const al=diary.map(alertOf);const n=l=>al.filter(a=>a.lv===l).length;
+return `<div class="tiles"><div class="tile"><b>${diary.length}</b>${t('sprays')}</div><div class="tile bad"><b>${n('wait')}</b>${t('active')}</div><div class="tile unk"><b>${n('unk')}</b>${t('unver')}</div></div><h2>${t('history')}</h2>`+
+(diary.length?diary.slice(0,20).map(e=>entryCard(e)).join(''):`<div class="card"><p>${t('empty')}</p><button class="btn" onclick="go('voice')">🎤 ${t('first')}</button></div>`)+`<p class="hint">${t('foot')}</p>`}
+const STEPS=['crop','symptoms','pest','area','date'];
+let flow={i:0,d:{},log:[],done:null,err:''};
+const ask=()=>t('q_'+STEPS[flow.i]);
+function resetFlow(){flow={i:0,d:{},log:[],done:null,err:''};render()}
+function answer(txt){txt=(txt||'').trim();if(!txt)return;flow.err='';const st=STEPS[flow.i],item={q:ask(),a:txt};
+if(st==='crop'){const c=matchCrop(txt);flow.d.crop=c?c.id:'other';flow.d.cropLabel=txt}
+else if(st==='symptoms')flow.d.symptoms=txt;
+else if(st==='pest'){flow.d.pestText=txt;const p=findPest(txt);flow.d.pestId=p?p.id:null;item.note=p?t('found')+': '+pn(p):t('notfound')}
+else if(st==='area')flow.d.area=txt;
+else{const m=txt.match(/\d{4}-\d{2}-\d{2}/);const dt=m?m[0]:(/today|ਅੱਜ/i.test(txt)?today():null);if(!dt){flow.err=t('badDate');return render()}flow.d.date=dt}
+flow.log.push(item);
+if(flow.i<STEPS.length-1)flow.i++;else{const e=Object.assign({id:Date.now()},flow.d);diary.unshift(e);saveD();flow.done=e}
+render()}
+function voice(){if(flow.done)return `<div class="card"><h2>${t('saved')}</h2></div>${entryCard(flow.done)}<button class="btn" onclick="resetFlow()">${t('newChat')}</button><button class="btn sec" onclick="go('home')">${t('n_home')}</button>`;
+const st=STEPS[flow.i];let ctl='';
+if(st==='crop')ctl=`<div class="chips">${CROPS.map(c=>`<button class="chip" onclick="answer('${c[lang].replace(/'/g,'')}')">${c[lang]}</button>`).join('')}</div>`;
+if(st==='date')ctl=`<div class="row"><button class="btn sec" onclick="answer(today())">${t('today')}</button><button class="btn sec" onclick="answer(addDays(today(),-1))">${t('yest')}</button></div><input type="date" max="${today()}" onchange="answer(this.value)" aria-label="${t('date')}">`;
+return `<div class="card"><small>${t('step')} ${flow.i+1}/5</small><div class="q">${esc(ask())} <button class="spk" onclick="say()" aria-label="speak">🔊</button></div>${ctl}</div>
+${flow.err?`<div class="al unk">${flow.err}</div>`:''}
+<button id="mic" class="mic" onclick="listen()" aria-label="mic">🎤</button><p class="hint" id="mh">${t('tapMic')}</p>
+<div class="row"><input id="vt" placeholder="${t('type')}" onkeydown="if(event.key==='Enter')sendT()"><button class="btn" style="flex:0 0 96px;margin:4px 0 10px" onclick="sendT()">${t('send')}</button></div>
+${flow.log.map(x=>`<div class="log">${esc(x.q)}<br><b>${esc(/^\d{4}-\d\d-\d\d$/.test(x.a)?fmt(x.a):x.a)}</b>${x.note?`<br>ℹ ${esc(x.note)}`:''}</div>`).join('')}`}
+const sendT=()=>{const i=$('#vt');answer(i.value)};
+function say(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ask());u.lang=lang==='pa'?'pa-IN':'en-IN';speechSynthesis.speak(u)}catch(e){}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function listen(){const h=$('#mh');if(!SR){h.textContent=t('nosr');return}if(rec){rec.stop();return}
+rec=new SR();rec.lang=lang==='pa'?'pa-IN':'en-IN';rec.interimResults=false;
+rec.onstart=()=>{$('#mic').classList.add('on');h.textContent=t('listening')};
+rec.onresult=e=>{const x=e.results[0][0].transcript;rec=null;answer(x)};
+rec.onend=()=>{rec=null;const m=$('#mic');if(m){m.classList.remove('on');$('#mh').textContent=t('tapMic')}};
+rec.onerror=()=>{};try{rec.start()}catch(e){rec=null}}
+function check(){return `<h2>${t('chkT')}</h2><div class="card"><label>${t('pestName')}</label><input id="cq" list="pl" autocomplete="off"><datalist id="pl">${DATA.pesticides.map(p=>`<option value="${esc(pn(p))}">`).join('')}</datalist><label>${t('crop')}</label><select id="cc">${CROPS.map(c=>`<option value="${c.id}">${c[lang]}</option>`).join('')}</select><button class="btn" onclick="doCheck()">${t('check')}</button><p>${t('demoList')}</p><div class="chips">${DATA.pesticides.map(p=>`<button class="chip" onclick="$('#cq').value='${p.name_en}'">${esc(pn(p))}</button>`).join('')}</div></div><div id="cres">${checkRes}</div>`}
+function doCheck(){const p=findPest($('#cq').value),crop=$('#cc').value;let h;
+if(!p)h=`<div class="al unk"><b>⚠ ${t('notfound')}</b><p>${t('unkM')}</p></div>`;
+else{const v=verify(p,crop);h=`<div class="card"><b>💊 ${esc(pn(p))}</b><p>🌾 ${esc(CROPS.find(c=>c.id===crop)[lang])}</p>${v.s==='ok'?`<div class="al ok"><b>✔ ${t('wd')(v.days)}</b></div>`:`<div class="al unk"><b>⚠ ${t('unkT')}</b><p>${t('unkM')}</p></div>`}<p>${t('dose')}</p></div>`}
+checkRes=h;$('#cres').innerHTML=h}
+function diaryS(){return `<h2>${t('dTitle')}</h2><div class="card"><label>${t('crop')}</label><select id="dc">${CROPS.map(c=>`<option value="${c.id}">${c[lang]}</option>`).join('')}<option value="other">${t('other')}</option></select><label>${t('pestName')}</label><input id="dp" list="pl2"><datalist id="pl2">${DATA.pesticides.map(p=>`<option value="${esc(pn(p))}">`).join('')}</datalist><label>${t('field')}</label><input id="df"><div class="row"><div><label>${t('area')}</label><input id="dn" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label>${t('unit')}</label><select id="du"><option value="acre">${t('u_acre')}</option><option value="kanal">${t('u_kanal')}</option></select></div></div><label>${t('date')}</label><input id="dd" type="date" max="${today()}" value="${today()}">${dErr?`<div class="al unk">${dErr}</div>`:''}${dOk?`<div class="al ok">${dOk}</div>`:''}<button class="btn" onclick="saveDiary()">${t('save')}</button></div><h2>${t('all')}</h2>${diary.length?diary.map(e=>entryCard(e,1)).join(''):`<p>${t('empty')}</p>`}`}
+function saveDiary(){const g=i=>$('#'+i).value.trim();const pest=g('dp'),date=g('dd'),n=g('dn');dOk='';
+if(!pest||!date||!n){dErr=t('fill');return render()}dErr='';
+const p=findPest(pest),crop=g('dc');
+diary.unshift({id:Date.now(),crop,cropLabel:t('other'),pestText:pest,pestId:p?p.id:null,field:g('df'),area:n+' '+t('u_'+g('du')),date});saveD();dOk=t('saved');render()}
+function del(id){if(armed===id){diary=diary.filter(e=>e.id!==id);saveD();armed=null}else armed=id;render()}
+/* ---- shell ---- */
+function go(x){tab=x;armed=null;dOk='';dErr='';render();window.scrollTo(0,0)}
+function toggleLang(){lang=lang==='pa'?'en':'pa';ls.set('ksai.lang',lang);checkRes='';render()}
+function render(){document.documentElement.lang=lang;$('#ttl').textContent=t('app');$('#sub').textContent=t('sub');$('#demo').textContent='🧪 '+t('demo');$('#lg').textContent=lang==='pa'?'English':'ਪੰਜਾਬੀ';
+document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.querySelector('span').textContent=t('n_'+b.dataset.t)});
+$('#main').innerHTML={home:home,voice:voice,check:check,diary:diaryS}[tab]()}
+render();
+(async()=>{try{const r=await fetch('data/pesticides.demo.json');if(r.ok){DATA=await r.json();render()}}catch(e){}})();
+</script>
+</body>
+</html>

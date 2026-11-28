@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "demo": true,
+    "note": "DEMO DATA ONLY. Product names and waiting periods are placeholders, not real labels or approvals. Replace with entries verified against official registered labels (CIB&RC) before real use."
+  },
+  "pesticides": [
+    {
+      "id": "demo-a",
+      "name_en": "Demo Pesticide A",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਏ",
+      "aliases": ["demo a", "ਡੈਮੋ ਏ"],
+      "crops": {
+        "wheat": { "waiting_days": 7, "verified": true },
+        "rice": { "waiting_days": 10, "verified": true }
+      },
+      "source": "DEMO placeholder, not a real label"
+    },
+    {
+      "id": "demo-b",
+      "name_en": "Demo Pesticide B",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਬੀ",
+      "aliases": ["demo b", "ਡੈਮੋ ਬੀ"],
+      "crops": {
+        "cotton": { "waiting_days": 14, "verified": true }
+      },
+      "source": "DEMO placeholder, not a real label"
+    },
+    {
+      "id": "demo-c",
+      "name_en": "Demo Pesticide C",
+      "name_pa": "ਡੈਮੋ ਦਵਾਈ ਸੀ",
+      "aliases": ["demo c", "ਡੈਮੋ ਸੀ"],
+      "crops": {
+        "wheat": { "waiting_days": null, "verified": false }
+      },
+      "source": "DEMO: example of an entry with no verified waiting period"
+    }
+  ]
+}
