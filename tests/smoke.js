@@ -45,6 +45,11 @@ ok(a.lv === 'wait' && a.left === 7, 'wheat + demo-a sprayed today should hold ha
 ok(entryCard(flow.done).includes('DEMO DATA'), 'record shows demo label');
 ok(entryCard({ crop: 'wheat', pestId: 'demo-a', id: 1 }).includes('Unconfirmed'), 'missing fields are marked unconfirmed');
 
+ok(home().includes('class="hero"') && home().includes('class="fld'), 'home shows farmer banner and crop tiles');
+ok(entryCard(flow.done).includes('class="cd"'), 'countdown badge shown while waiting');
+resetFlow();
+ok(voice().includes('cropgrid') && voice().includes('class="dots"'), 'crop picker and step dots shown');
+
 // 2. partial / unknown names are never guessed
 ok(findPest('Demo') === null, 'partial name must not match');
 ok(findPest('Demo Pesticide') === null, 'partial name must not match');
@@ -68,7 +73,7 @@ ok(verify(findPest('Demo Pesticide C'), 'wheat').s === 'unverified', 'verify() u
 // 5. missing date -> warning
 ok(alertOf({ crop: 'wheat', pestId: 'demo-a' }).lv === 'unk', 'missing date must warn');
 `;
-const code = ['i18n.js', 'logic.js', 'app.js'].map(load).join('\n').replace(/\nboot\(\);\s*$/, '\n') + test + '\nfailures;';
+const code = ['art.js', 'i18n.js', 'logic.js', 'app.js'].map(load).join('\n').replace(/\nboot\(\);\s*$/, '\n') + test + '\nfailures;';
 const failures = vm.runInContext(code, sandbox);
 if (failures.length) { console.error('FAILED:\n- ' + failures.join('\n- ')); process.exit(1); }
 console.log('smoke test passed');

@@ -29,6 +29,7 @@ Go to the 🎤 tab and tap **▶ Play demo** for a scripted walkthrough (works w
 ```
 index.html                 page shell
 css/styles.css             styles (mobile-first, light/dark)
+js/art.js                  inline SVG art: farmer, crops, field scene
 js/i18n.js                 Punjabi / Hindi / English strings, crop list
 js/logic.js                state, storage, identity matching, waiting-period logic
 js/app.js                  screens, voice flow, check screen, demo player

@@ -12,7 +12,7 @@
   --bb:#fde8e6;
   --bi:#9c1c14;
   --ob:#e3f3e5;
-  --oi:#17601f;
+  --oi:#17601f;--sky:#cfeaff;--hill:#9fd18b;--field:#e8c15a;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px)
@@ -31,7 +31,7 @@
     --bb:#3d1a18;
     --bi:#ffb4ab;
     --ob:#16331a;
-    --oi:#9be3a2
+    --oi:#9be3a2;--sky:#1d3248;--hill:#2f5a38;--field:#8a7326
   }
 }
 :root[data-theme="dark"] {
@@ -47,7 +47,7 @@
   --bb:#3d1a18;
   --bi:#ffb4ab;
   --ob:#16331a;
-  --oi:#9be3a2
+  --oi:#9be3a2;--sky:#1d3248;--hill:#2f5a38;--field:#8a7326
 }
 * {
   box-sizing:border-box
@@ -343,3 +343,57 @@ nav button.on {
 .card small {
   color:var(--mut)
 }
+
+/* ---- illustrations and interactive extras ---- */
+.hero{position:relative;height:178px;border-radius:18px;overflow:hidden;margin:0 0 12px;background:var(--sky);border:1px solid var(--line)}
+.hero .scene svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .farmer{position:absolute;right:10px;bottom:-8px;width:104px;animation:bob 3s ease-in-out infinite}
+.hero .farmer svg{display:block;width:100%}
+.hbub{position:absolute;left:12px;top:14px;max-width:56%;background:#fffffff2;color:#1b261a;padding:9px 12px;border-radius:16px 16px 16px 4px;font-size:15px;line-height:1.35}
+.hbub b{display:block;font-size:20px}
+.sun{animation:spin 24s linear infinite;transform-origin:330px 38px}
+.sway>g{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.sway>g:nth-child(odd){animation-delay:-1.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{50%{transform:rotate(6deg)}}
+@keyframes talk{to{transform:scaleY(.25)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.mouth{transform-box:fill-box;transform-origin:center}
+.talk .mouth{animation:talk .22s ease-in-out infinite alternate}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:0 0 12px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.flow div{text-align:center;font-size:13px;font-weight:600;flex:1}
+.flow div span{display:block;font-size:28px}
+.flow i{font-style:normal;color:var(--mut);font-size:22px}
+.cropgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.crop{border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 4px;font:inherit;font-weight:600;font-size:15px;min-height:96px;transition:transform .15s,border-color .15s}
+.crop:hover,.crop:active{border-color:var(--pri);transform:translateY(-3px)}
+.crop svg{display:block;width:52px;height:52px;margin:0 auto 4px}
+.ask{display:flex;gap:10px;align-items:flex-end}
+.ask .fav{flex:0 0 74px}
+.ask .fav svg{display:block;width:74px}
+.ask .bub{flex:1;background:var(--ob);border-radius:16px 16px 16px 4px;padding:10px 12px}
+.ask .bub h2{margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:transform .2s}
+.dots i.d{background:var(--pri)}
+.dots i.c{background:var(--pri);transform:scale(1.5)}
+.eh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.eh .who{flex:1}
+.eh .cimg svg{display:block;width:56px;height:56px;padding:5px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.card.lv-wait .cimg svg{border-color:var(--bi)}
+.card.lv-safe .cimg svg{border-color:var(--oi)}
+.card.lv-unk .cimg svg,.card.lv-id .cimg svg{border-color:var(--wi)}
+.cd{text-align:center;min-width:66px;padding:4px 8px;border-radius:12px;background:var(--bb);color:var(--bi)}
+.cd b{display:block;font-size:26px;line-height:1.1}
+.cd small{color:inherit}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--bi);border-radius:5px}
+.fields{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.fld{flex:0 0 96px;text-align:center;font-size:14px;padding:8px 4px;border-radius:14px;background:var(--card);border:3px solid var(--line)}
+.fld svg{display:block;width:48px;height:48px;margin:0 auto 2px}
+.fld.bad{border-color:var(--bi)}
+.fld.ok{border-color:var(--oi)}
+.fld.unk{border-color:var(--wi)}
+.pop{animation:pop .5s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

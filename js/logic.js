@@ -53,6 +53,8 @@ function hear(s,l){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(s);
     u.lang=l||'en-IN';
+    u.onstart=()=>document.body.classList.add('talk');
+    u.onend=u.onerror=()=>document.body.classList.remove('talk');
     speechSynthesis.speak(u)
   }catch(e){}
 }

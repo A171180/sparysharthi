@@ -45,3 +45,8 @@ chkT:'Pesticide check',pestName:'Full pesticide name',crop:'Crop',check:'Check',
 area:'Field area',qty:'Quantity (as told by farmer)',date:'Spray date',sym:'Symptoms',pestL:'Pesticide',uncf:'Unconfirmed',del:'Delete',sure:'Tap again to delete',other:'Other',all:'All sprays',foot:'This app is only a helper. Always follow the pack label and agriculture experts for the final decision.'}};
 const t=k=>T[lang][k];
 const CROPS=[{id:'wheat',pa:'ਕਣਕ',hi:'गेहूं',en:'Wheat',k:['wheat','kanak','ਕਣਕ','गेहूं','गेहूँ']},{id:'rice',pa:'ਝੋਨਾ',hi:'धान',en:'Rice',k:['rice','paddy','jhona','ਝੋਨਾ','ਧਾਨ','ਚੌਲ','धान','चावल']},{id:'cotton',pa:'ਨਰਮਾ / ਕਪਾਹ',hi:'कपास',en:'Cotton',k:['cotton','narma','ਨਰਮਾ','ਕਪਾਹ','कपास','नरमा']},{id:'maize',pa:'ਮੱਕੀ',hi:'मक्का',en:'Maize',k:['maize','corn','makki','ਮੱਕੀ','मक्का','मक्की']},{id:'mustard',pa:'ਸਰ੍ਹੋਂ',hi:'सरसों',en:'Mustard',k:['mustard','sarson','ਸਰ੍ਹੋਂ','ਸਰੋਂ','सरसों']}];
+
+/* Extra strings for the illustrated screens */
+Object.assign(T.pa, {greet: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ!', heroSub: 'ਆਓ, ਆਪਣੀ ਫ਼ਸਲ ਦੀ ਸੁਰੱਖਿਆ ਵੇਖੀਏ।', f1: 'ਫ਼ਸਲ', f2: 'ਸਪਰੇਅ', f3: 'ਉਡੀਕ', f4: 'ਕਟਾਈ', myCrops: 'ਮੇਰੀਆਂ ਫ਼ਸਲਾਂ', daysLeft: 'ਦਿਨ ਬਾਕੀ'});
+Object.assign(T.hi, {greet: 'नमस्ते!', heroSub: 'आइए, अपनी फसल की सुरक्षा देखें।', f1: 'फसल', f2: 'स्प्रे', f3: 'प्रतीक्षा', f4: 'कटाई', myCrops: 'मेरी फसलें', daysLeft: 'दिन बाकी'});
+Object.assign(T.en, {greet: 'Sat Sri Akal!', heroSub: 'Let’s keep your crop safe.', f1: 'Crop', f2: 'Spray', f3: 'Wait', f4: 'Harvest', myCrops: 'My crops', daysLeft: 'days left'});
