@@ -1,48 +1,53 @@
 # Kisan Suraksha AI (ਕਿਸਾਨ ਸੁਰੱਖਿਆ AI)
 
-Punjabi-first, mobile-friendly web app for farmers: voice-guided spray entry, pesticide verification against a structured dataset, spray diary, harvest safety alerts and a dashboard. Punjabi, Hindi and English.
+Punjabi-first, mobile-friendly web app for farmers: voice-guided spray entry, pesticide identity verification against a structured dataset, spray diary, harvest safety alerts and a dashboard. Languages: Punjabi, Hindi, English.
 
-> **DEMO DATA ONLY.** `data/pesticides.demo.json` holds placeholder products ("Demo Pesticide A/B/C") and made-up waiting days. They are **not** real labels or approvals. Do not use this app for real harvest decisions until the dataset is replaced with entries verified against official registered labels.
+> **DEMO DATA – NOT FOR REAL FARMING ADVICE.** `data/pesticides.demo.json` holds placeholder products ("Demo Pesticide A/B/C") with made-up ingredients and waiting days. Replace with entries verified against official registered labels before any real use.
 
-## Safety rules built into the app
-- Pesticide identity is matched on the exact full product name only (never guessed). Safety info appears only after the farmer confirms the product name, active ingredient and formulation match the pack.
-- No pesticide approvals, dosage or waiting periods are invented. Dosage is never shown ("read the label").
-- A harvest alert is calculated only when an entry has `"verified": true` and an integer `waiting_days` for that pesticide and crop.
-- Anything else (unknown pesticide, no data for the crop, unverified entry) shows an explicit "verified information not available" warning.
-
-## Run locally
-No build step. Static files only.
+## Run with Docker (one command)
 ```
-python3 -m http.server 8000   # then open http://localhost:8000
+docker compose up --build
 ```
-Opening `index.html` directly also works; it falls back to the dataset embedded in the file.
+Open **http://localhost:3000**. No API keys, no `.env` file needed.
+
+## Run without Docker
+```
+python3 -m http.server 3000
+```
+Open http://localhost:3000 (the app loads `data/pesticides.demo.json`, so it must be served over http, not opened as a file).
+
+## Try the voice demo
+Go to the 🎤 tab and tap **▶ Play demo** for a scripted walkthrough (works without a microphone). For real voice input use Chrome or Edge on http://localhost or https, and allow the microphone. Typing and buttons always work.
+
+## Safety rules built in
+- Pesticide identity is matched on the **exact full product name** only; nothing is guessed.
+- Safety info appears only after the farmer confirms the **product name, active ingredient and formulation** match the pack.
+- A harvest alert uses only entries with `"verified": true` and an integer `waiting_days` for that pesticide and crop.
+- Missing or unverified information shows an explicit warning. Dosage is never given.
 
 ## Project layout
 ```
-index.html                    app (HTML, CSS, JS in one file; has an embedded copy of the demo dataset)
-data/pesticides.demo.json     dataset (loaded first when served over http/https)
-README.md  .gitignore
+index.html                 page shell
+css/styles.css             styles (mobile-first, light/dark)
+js/i18n.js                 Punjabi / Hindi / English strings, crop list
+js/logic.js                state, storage, identity matching, waiting-period logic
+js/app.js                  screens, voice flow, check screen, demo player
+data/pesticides.demo.json  demo dataset
+tests/smoke.js             node tests/smoke.js  (no browser needed)
+Dockerfile, docker-compose.yml, .env.example
 ```
-When you edit the dataset, update the embedded copy in `index.html` (`<script id="dataset">`) too, or always serve over http so the JSON file is used.
 
 ## Dataset format
 ```json
-{ "id": "...", "name_en": "...", "phon_pa": "...", "phon_hi": "...", "active_ingredient": "...", "formulation": "...", "identity_verified": true,
+{ "id": "...", "name_en": "...", "phon_pa": "...", "phon_hi": "...",
+  "active_ingredient": "...", "formulation": "...", "identity_verified": true,
   "crops": { "wheat": { "waiting_days": 7, "verified": true } },
   "source": "official label reference" }
 ```
-Crop keys: `wheat`, `rice`, `cotton`, `maize`, `mustard`.
+Crop keys: `wheat`, `rice`, `cotton`, `maize`, `mustard`. Set `identity_verified` to true only when name, ingredient and formulation are all verified.
 
-## Voice
-Uses the browser Web Speech API (`pa-IN` / `en-IN`). Support for Punjabi varies by browser and phone (Chrome on Android works best); typing and buttons are always available.
+## Data and privacy
+The spray diary is stored only in the browser (`localStorage`) on the farmer's device. Nothing is sent to a server.
 
-## Data storage
-The spray diary is saved only in the browser (`localStorage`) on the farmer's device. Nothing is sent to a server.
-
-## GitHub sync
-```
-git remote add origin https://github.com/<your-user>/kisan-suraksha-ai.git
-git branch -M main
-git push -u origin main
-```
-To host free: repo Settings → Pages → deploy from `main` / root.
+## Services it depends on
+Browser Web Speech API for voice (no key). No AI model or paid API is called.
